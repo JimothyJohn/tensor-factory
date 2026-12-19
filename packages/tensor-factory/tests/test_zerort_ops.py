@@ -46,6 +46,7 @@ def _run_both(nodes, inputs, outputs, feeds, initializers=()):
     out = rt.run(zr_feeds)
     mine = [out[o.name] for o in outputs]
     for r, m in zip(ref, mine, strict=True):
+        assert isinstance(r, np.ndarray), f"onnxruntime returned {type(r).__name__}"
         assert tuple(r.shape) == m.shape, f"shape {r.shape} != {m.shape}"
     return ref, mine
 

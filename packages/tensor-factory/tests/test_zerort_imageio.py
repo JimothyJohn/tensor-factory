@@ -31,6 +31,7 @@ def _png_bytes(img) -> bytes:
 def _gradient(w, h, mode="RGB"):
     img = PIL_Image.new(mode, (w, h))
     px = img.load()
+    assert px is not None
     for y in range(h):
         for x in range(w):
             v = (x * 7 + y * 13) % 256

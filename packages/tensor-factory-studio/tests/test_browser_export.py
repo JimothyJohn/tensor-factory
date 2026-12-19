@@ -66,7 +66,11 @@ def _both(tmp_path, width, context, seed, size=64):
 def _run(path: Path, image: np.ndarray) -> dict[str, np.ndarray]:
     sess = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
     names = [o.name for o in sess.get_outputs()]
-    return dict(zip(names, sess.run(names, {"image": image}), strict=True))
+    outs: dict[str, np.ndarray] = {}
+    for name, value in zip(names, sess.run(names, {"image": image}), strict=True):
+        assert isinstance(value, np.ndarray), f"output {name!r} is {type(value).__name__}"
+        outs[name] = value
+    return outs
 
 
 @pytest.mark.integration
