@@ -65,7 +65,9 @@ def test_bundled_model_parity_with_onnxruntime(model_path):
 
     assert set(out) == set(ref)
     for name in ref:
-        theirs = [float(v) for v in ref[name].reshape(-1)]
+        expected = ref[name]
+        assert isinstance(expected, np.ndarray), f"output {name!r} is {type(expected).__name__}"
+        theirs = [float(v) for v in expected.reshape(-1)]
         mine = out[name].data
         assert mine == pytest.approx(theirs, abs=TOL), f"output {name!r} diverged"
 

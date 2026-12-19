@@ -61,6 +61,7 @@ def test_bundled_sample_is_detected_by_the_mock_model():
     # tightly -- the demo's first impression must actually be a hit, not a shrug.
     synth = pytest.importorskip("tensor_factory_synth.generator")
     truth = synth.MockGenerator().generate("helicoil insert, microscope", 17, size=SIZE).box
+    assert truth is not None, "mock generator produced no ground-truth box"
     det = Detector(DEMO_MODELS / "helicoil-mock-v1.onnx", input_size=SIZE)
     with Image.open(DOCS / "sample-helicoil.png") as im:
         box = det.detect_box(im.convert("RGB"))

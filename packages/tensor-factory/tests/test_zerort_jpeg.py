@@ -25,6 +25,7 @@ def _photo(w=97, h=61, checker=False):
     nearest-vs-fancy chroma upsampling -- only comparable to libjpeg at 4:4:4)."""
     img = PIL_Image.new("RGB", (w, h))
     px = img.load()
+    assert px is not None
     for y in range(h):
         for x in range(w):
             v = (x * 255) // w
